@@ -60,7 +60,7 @@ class MainActivity : AppCompatActivity() {
         row.addView(action("‹") { if (current().web.canGoBack()) current().web.goBack() })
         row.addView(action("›") { if (current().web.canGoForward()) current().web.goForward() })
         address = EditText(this).apply {
-            singleLine = true; textSize = 14f; setTextColor(Color.WHITE); setHintTextColor(0xFF959BA7.toInt()); hint = "Search or enter address"
+            isSingleLine = true; textSize = 14f; setTextColor(Color.WHITE); setHintTextColor(0xFF959BA7.toInt()); hint = "Search or enter address"
             setPadding(12, 0, 8, 0); setBackgroundColor(PANEL); imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_GO
             setOnEditorActionListener { _, _, _ -> navigate(text.toString()); true }
         }
@@ -90,7 +90,7 @@ class MainActivity : AppCompatActivity() {
             webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = false
                 override fun onPageFinished(view: WebView, url: String) {
-                    if (!private && url.startsWith("http")) { history.add(url); getSharedPreferences(PREFS, MODE_PRIVATE).edit().putStringSet("history", history).apply() }
+                    if (!isPrivate && url.startsWith("http")) { history.add(url); getSharedPreferences(PREFS, MODE_PRIVATE).edit().putStringSet("history", history).apply() }
                     if (tabs.getOrNull(active)?.web === view) address.setText(url)
                 }
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): android.webkit.WebResourceResponse? {
@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity() {
                     return if (blocked) android.webkit.WebResourceResponse("text/plain", "utf-8", 204, "Blocked", emptyMap(), java.io.ByteArrayInputStream(ByteArray(0))) else null
                 }
             }
-            web.webChromeClient = object : WebChromeClient() {
+            webChromeClient = object : WebChromeClient() {
                 private var custom: View? = null
                 override fun onShowCustomView(view: View, callback: CustomViewCallback) {
                     custom = view; pageHost.addView(view, ViewGroup.LayoutParams(-1, -1)); window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
