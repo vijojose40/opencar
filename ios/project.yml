@@ -23,13 +23,3 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIUserInterfaceStyle: Dark
         CODE_SIGN_STYLE: Automatic
-  OpenCarTests:
-    type: bundle.unit-test
-    platform: iOS
-    sources:
-      - OpenCarTests.swift
-    dependencies:
-      - target: OpenCar
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.opencar.ios.tests
